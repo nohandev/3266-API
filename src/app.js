@@ -16,11 +16,11 @@ const app = express()
 app.use(express.json())
 
 
-app.get('/books', async (req, res) => {
-  const booksList = await book.find({})
-  res
-    .status(200)
-    .json(booksList)
-})
+// app.get('/books', async (req, res) => {
+//   const booksList = await book.find({})
+//   res
+//     .status(200)
+//     .json(booksList)
+// })
 
 export default app
