@@ -1,6 +1,6 @@
 import express from 'express'
 import connectInDatabase from './config/dbConnect.js'
-import book from './models/Books.js'
+import routes from './routes/index.js'
 
 const connection = await connectInDatabase()
 
@@ -13,7 +13,7 @@ connection.once('open', () => {
 })
 
 const app = express()
-app.use(express.json())
+routes(app)
 
 
 // app.get('/books', async (req, res) => {
