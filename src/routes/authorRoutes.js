@@ -1,4 +1,4 @@
-import express from ' express'
+import express from 'express'
 import AuthorController from './../controllers/authorController.js'
 
 const routes = express.Router()

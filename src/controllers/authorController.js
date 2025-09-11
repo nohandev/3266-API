@@ -1,4 +1,4 @@
-import { author } from '../models/Author';
+import { author } from '../models/Author.js'
 
 class AuthorController {
   static async getAllAuthors (req, res) {

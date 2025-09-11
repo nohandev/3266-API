@@ -1,4 +1,5 @@
-import book from "./../models/Books.js"
+import book from './../models/Books.js'
+import { author } from './../models/Author.js'
 
 class BookController {
 
@@ -43,14 +44,16 @@ class BookController {
   }
 
   static async registerBooks (req, res) {
+    const newBook = req.body
     try {
-      const newBook = await book.create(req.body)
-
+      const authorFound = await author.findById(newBook.author)
+      const completeBook = { ...newBook, author: { ...authorFound._doc }}
+      const createdBook = await book.create(completeBook)
       res
         .status(201)
         .json({
-          message: "Book created successfully",
-          book: newBook
+          message: 'Book created successfully',
+          book: createdBook
         })
     } catch (e) {
       res

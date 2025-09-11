@@ -1,5 +1,6 @@
 import express from 'express'
 import books from './booksRoutes.js'
+import author from './authorRoutes.js'
 
 const routes = (app) => {
   app
@@ -10,7 +11,7 @@ const routes = (app) => {
         .send('course node js')
     })
 
-  app.use(express.json(), books)
+  app.use(express.json(), books, author)
 }
 
 export default routes
