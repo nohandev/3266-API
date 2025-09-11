@@ -15,12 +15,4 @@ connection.once('open', () => {
 const app = express()
 routes(app)
 
-
-// app.get('/books', async (req, res) => {
-//   const booksList = await book.find({})
-//   res
-//     .status(200)
-//     .json(booksList)
-// })
-
 export default app
