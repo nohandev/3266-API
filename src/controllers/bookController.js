@@ -103,6 +103,26 @@ class BookController {
         })
     }
   }
+
+  static async searchForQuery (req, res) {
+    const publisherQuery = req.query.publisher
+    try {
+      const result = await book.find({publisher: publisherQuery})
+
+      res
+        .status(200)
+        .json({
+          message: 'Update book with succsessfully',
+          data: result  
+        })
+    } catch (e) {
+      res
+        .status(500)
+        .json({
+          message: `${e.message} - falied to deleted book`
+        })
+    }
+  }
 }
 
 export default BookController
